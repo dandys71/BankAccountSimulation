@@ -1,6 +1,6 @@
 # TODO — stav implementace a co zbývá
 
-Seznam vznikl porovnáním zadání v `docs/original/` s kódem (stav k 13. 11. 2026, commit `9b150fd`).
+Seznam vznikl porovnáním zadání v `docs/original/` s kódem (stav k 13. 11. 2026, commit `9b150fd`; rozhodnutí zadavatele a ekonomické části doplněna 7. 12. 2026).
 Bezpečnostní body jsem ověřil proti běžícímu stacku, ne jen čtením kódu.
 
 Jak s tím pracovat (pro lidi i AI — Cursor, Claude):
@@ -81,7 +81,7 @@ Vše níže jsem 13. 11. 2026 ověřil požadavky přes `curl` na lokálně bě�
 
 ## 3. P1 — Funkční chyby v tom, co už existuje
 
-- [ ] **FUN-01 Platba na účet v téže bance nepřipíše peníze příjemci** (ověřeno). `createExternal` jen odečte. Pokud `toAccountNumber` patří účtu v DB, vytvořit i příchozí transakci a přičíst. Totéž trvalé příkazy (`runNow`).
+- [ ] **FUN-01 Platba na účet v téže bance nepřipíše peníze příjemci** (ověřeno). `createExternal` jen odečte. Rozhodnuto (ot. 9): existuje-li `toAccountNumber` v téže organizaci → příchozí transakce + přičíst; **neexistuje → zamítnout před odepsáním** („Účet příjemce neexistuje“), žádné „odeslání ven“. Totéž trvalé příkazy (`runNow`).
 - [ ] **FUN-02 Konzistence zůstatku a transakcí** (zadání: „pozor na konzistenci“). Každá změna zůstatku musí mít transakci a obojí v jedné DB transakci. Teď `adjustBalance` a `insert` běží odděleně.
 - [ ] **FUN-20 Fiktivní čas a mzda per organizace.** Rozhodnuto: každá škola má vlastní čas, rychlost a mzdu. `simulation_settings` má teď jeden globální řádek (`settingsId = 'global'`) → klíč `organizationId`, cron prochází organizace zvlášť, účet musí znát svou organizaci.
 - [ ] **FUN-21 Oddělení organizací.** Platba ani převod nesmí projít mezi účty různých organizací. Volitelný přepínač `SYSTEM_ADMIN` „povolit platby mezi školami“ (default vypnuto, nízká priorita).
@@ -92,20 +92,23 @@ Vše níže jsem 13. 11. 2026 ověřil požadavky přes `curl` na lokálně bě�
 - [ ] **FUN-26 Hromadné generování studentů (otázky 24–25).** `ORG_ADMIN` zadá počet → vzniknou uživatelé `studentNN` s jednoduchými hesly, role `CLIENT`, běžný (a spořicí?) účet; výstup k tisku (kartičky login + heslo). Totéž pro operátory instituce. Nahrazuje „hromadný import ze souboru“ ze zadání.
 - [ ] **FUN-27 Profil studenta.** Přezdívka / zobrazované jméno a volitelný e-mail. Po hře volitelně odeslat souhrn e-mailem (potřebuje SMTP; e-mail po odeslání smazat).
 - [ ] **FUN-28 Archivace a reset hry (otázka 26).** Uložit snapshot hry (výsledky, transakce) jako archiv k nahlédnutí, pak reset pro novou skupinu. Navazuje na FUN-24.
-- [ ] **FUN-29 Import katalogu institucí, šablon a osudů** z podkladů kolegyně (otázka 21, `docs/podklady/podklady-pro-kolegyni.docx` a `katalog-instituci-sablon-osudu.xlsx`): navrhnout JSON formát + seed/import skript.
+- [ ] **FUN-29 Import katalogu institucí, šablon a osudů** z tabulky kolegyně (`docs/podklady/katalog-instituci-sablon-osudu.xlsx`, otázka 21 — **čeká se na vyplnění**): navrhnout JSON formát + seed/import skript.
+- [ ] **FUN-30 Nedoplatky a dluhy** (ot. 7): zůstatek nikdy záporný (`CHECK (balance >= 0)`, viz SEC-07). Jednorázová platba bez krytí → zamítnout bez poplatku. Povinná platba / splátka / osud bez krytí → záznam nedoplatku (stav „nezaplaceno“), automatický pokus o úhradu po výplatě do výše zůstatku, upozornění při prvním selhání, nastavitelná sankce 100 Kč při opakování. Přehled dluhů pro studenta i vyučujícího, vše v historii.
+- [ ] **FUN-31 Půjčka se splátkovým kalendářem** (ot. 22): operátor zadá částku, počet a výši splátky → okamžitá výplata + kalendář splátek; zobrazit celkem zaplaceno a přeplacení (úrok/RPSN jen informativně a správně spočtené), bez skrytých poplatků, předčasné splacení bez sankce, nesplacená splátka → FUN-30.
+- [ ] **FUN-32 Skok v čase** (ot. 20): ve hře jen start/pauza/pokračovat; admin skok volitelně s varováním a souhrnem, zpracování po měsících chronologicky (mzda → příkazy a splátky → úroky → nedoplatky), idempotentně (každá transakce jednou), bez osudů.
 - [ ] **FUN-03 Fiktivní čas se nepoužívá v transakcích.** `simulatedAt` se plní reálným `new Date()`, ne `simulation_settings.currentSimTime`. Frontend ukazuje reálné datum (`formatNow`). Zadání: „1 rok ≈ 4 h“, tj. `speedFactor` ≈ 2190.
 - [ ] **FUN-04 Cron a fiktivní čas.** `tick` posune čas, ale trvalé příkazy vyhodnocuje se *starým* časem; `nextRunAt` se počítá od `asOf`, ne od původního termínu (posouvání). Výplata běží v reálných minutách a `lastPayrollAt` se po restartu ztratí → rozhodnuto: mzda **měsíčně ve fiktivním čase**, termín další výplaty uložit v DB (`nextPayrollAt`). Pauza času musí zastavit cron (mzdu, příkazy, úroky). Při běhu více instancí poběží cron vícekrát (zámek přes `pg_advisory_lock`).
-- [ ] **FUN-05 Úroky:** pásmové úročení podle `interest_rate_bands` (zadání: větší částka → menší sazba), automatické připisování v cronu (měsíčně ve fiktivním čase), volba připsat na spořicí vs. běžný účet ❓, transakce „Připsaný úrok“ v historii.
+- [ ] **FUN-05 Úroky** (rozhodnuto, ot. 13–16): progresivní pásma po částech z `interest_rate_bands` (0–20 000 Kč 2,5 %, 20 000–100 000 Kč 1,8 %, nad 1,2 % p. a.), připsání **na konci fiktivního měsíce na spořicí účet** (roční / 12, jednotné zaokrouhlení na Kč), **srážková daň 15 %** (v historii hrubý úrok, daň, čistý; připsat čistý; položka „Úrok ze spoření“). Změna sazeb vyučujícím platí od příštího měsíce, bez zpětného přepočtu. Cron musí volat úročení (teď `runInterestBatch` nevolá nikdo). Volitelně průměrný denní zůstatek místo zůstatku ke konci měsíce. Pole `interestRate` na účtu nahradit výpočtem z pásem.
 - [ ] **FUN-06 Ze spořicího účtu jen na vlastní běžný účet** — `transferToCurrent` nekontroluje, že běžný účet patří stejnému majiteli. Uzavřený spořicí účet jde dál vybírat.
-- [ ] **FUN-07 Trvalé příkazy:** příjem i výdaj (`PRIJEM`/`VYDAJ`), náhodná částka min–max, intervaly ze zadání (jednorázový, denní, týdenní, měsíční, čtvrtletní, pololetní, roční), první platba „ihned / následující období“, konec po datu nebo počtu plateb, VS a komentář. Pole `customCron` je povinné, ale nic nedělá. `previewNextExecutions` ignoruje `windowDays` a vrací vždy 2 položky. Při nedostatku peněz ❓.
+- [ ] **FUN-07 Trvalé příkazy:** příjem i výdaj (`PRIJEM`/`VYDAJ`), náhodná částka min–max, intervaly ze zadání (jednorázový, denní, týdenní, měsíční, čtvrtletní, pololetní, roční), první platba „ihned / následující období“, konec po datu nebo počtu plateb, VS a komentář. Pole `customCron` je povinné, ale nic nedělá. `previewNextExecutions` ignoruje `windowDays` a vrací vždy 2 položky. Při nedostatku peněz → nedoplatek (FUN-30).
 - [ ] **FUN-08 Šablona s více příkazy** (půjčka = jednorázový příjem + trvalá splátka). Teď má šablona jen jedno `paymentId`. Šablona patří instituci; aplikace šablony na účet vytvoří příkazy.
-- [ ] **FUN-09 Výplata:** vyplácet jen klientům (ne operátorům/adminům) a jen v rámci organizace; výše a interval ve fiktivním čase; zdrojový „účet zaměstnavatele“ ❓.
-- [ ] **FUN-10 Osud:** náhodné spouštění „někde v průběhu“ (pravděpodobnost/frekvence ❓), osudy per organizace, příjem i výdaj; co při nedostatku peněz ❓.
+- [ ] **FUN-09 Výplata** (rozhodnuto, ot. 18): **čistá mzda podle povolání** (nová entita povolání: název, mzda, zaměstnavatel; modelově prodavač 24 000, kuchař 27 000, automechanik 30 000 Kč), přidělení povolání studentovi při generování, odesílatel fiktivní zaměstnavatel s interním účtem, jednou za fiktivní měsíc, jen klientům vlastní organizace. Po výplatě spustit úhradu nedoplatků (FUN-30).
+- [ ] **FUN-10 Osud** (rozhodnuto, ot. 23): automaticky 1–2 individuální události na studenta za hru se spravedlivým výběrem (neopakovat stejnému), ruční společná událost pro všechny, fronta čekajících událostí s možností pozastavit/zrušit, příběh + částka (pevná nebo rozmezí) + dopad. Bez krytí → nedoplatek (FUN-30). Vazba na pojištění (pojištěný student osud nezaplatí / zaplatí méně — upřesnit v katalogu). Při skoku v čase osudy nespouštět.
 - [ ] **FUN-11 Filtrování a stránkování historie**: příchozí/odchozí, částka od–do, datum od–do, VS, protiúčet. `total` musí být celkový počet (`count(*)`), ne délka stránky.
 - [ ] **FUN-12 Čekající platby (budoucí splatnost)** — rozhodnuto: klient je zadat smí (nízká priorita): `executeImmediately: false` vytvoří PENDING, ale nic ji později neprovede. Přidat datum splatnosti a provádění v cronu.
 - [ ] **FUN-13 Výpis do PDF/CSV** (`generateStatement`) — zatím jen zástupný objekt.
-- [ ] **FUN-14 Validace čísla účtu** (mod 11 dle vyhlášky ČNB) a kód banky. Číslo spořicího účtu (`SA-…`) má jiný formát než běžný účet.
-- [ ] **FUN-15 Vazba Auth ↔ Transactions:** založení uživatele v Auth má založit běžný (a spořicí?) účet v Transactions ❓. Teď se účty vytváří jen seedem. (AGENTS.md zatím HTTP volání mezi službami zakazuje — rozhodnout.)
+- [ ] **FUN-14 Čísla účtů** (rozhodnuto, ot. 10): generovat reálný formát `[předčíslí-]číslo/0100` s platným **modulo 11** pro předčíslí i číslo (i u spořicích účtů — dnešní `SA-…` zrušit). Při platbě validovat formát, kontrolní součet a existenci účtu, srozumitelné chybové hlášky.
+- [ ] **FUN-15 Založení účtů studentovi** (rozhodnuto, ot. 8): každý `CLIENT` dostane automaticky 1 běžný (start **10 000 Kč**) a 1 spořicí (**0 Kč**) účet; částky nastavitelné vyučujícím. Další účty nezakládat. Jak to provázat s Auth (HTTP volání vs. generování v rámci FUN-26) rozhodnout v PR — AGENTS.md volání mezi službami zatím nepovoluje.
 - [ ] **FUN-16 Role:** sjednotit na `SYSTEM_ADMIN`, `ORG_ADMIN`, `OPERATOR`, `CLIENT` + technický aktér `SYSTEM` (rozhodnuto, viz `docs/README.md` → Upřesnění zadání). Kód teď míchá `admin`, `boss`, `SYSTEM`, `SYSTEM_ADMIN`, `USER` — přejmenovat v `allowRoles`, seedu a modelu `User`; doplnit migraci existujících uživatelů. Automatické transakce označovat `performedBy: SYSTEM`.
 - [ ] **FUN-17 Odstranit pozůstatky:** `services/transactions/src/routes/users.js` + `userController.js` (demo login v paměti, 15 min token) — kolize s AuthManagerem. `services/auth/testStrankaAuth*.html`, `spousteni.txt`, `TestyAPI.odt`, staré compose soubory ve službách.
 - [ ] **FUN-18 Dokumentace API:** `TransactionManager_API_v1.html` neodpovídá kódu; `AuthManager_API` chybí úplně. Vygenerovat OpenAPI (např. `zod-to-openapi`) a servírovat přes Swagger UI.
@@ -145,7 +148,7 @@ Vše níže jsem 13. 11. 2026 ověřil požadavky přes `curl` na lokálně bě�
 - [ ] Organizační hranice: admin organizace vidí jen svou organizaci; instituce jen své klienty/příkazy.
 - [ ] Hromadný import uživatelů (Auth) + založení účtů (Transactions).
 - [ ] Operátorské endpointy: transakce instituce, vrácení platby instituce.
-- [ ] Bonus: platební karta, půjčky a investice (Bitcoin) ❓, načítání QR.
+- [ ] Bonus: platební karta, načítání QR. **Investice** (ot. 22) jako volitelný doplněk: fond + rizikovější akcie/kryptoměna s předem připraveným scénářem vývoje ceny.
 
 ---
 

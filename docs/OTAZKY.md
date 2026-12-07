@@ -6,7 +6,7 @@ a do `docs/README.md`, aby z nich vycházeli studenti i AI asistenti.
 
 Otázky jsou seřazené podle toho, jak moc blokují další vývoj.
 
-Stav (13. 11. 2026): všechny otázky prošel zadavatel. Otevřené zůstávají 7, 8, 9, 10, 13, 14, 15, 16, část 18, 20, 21 (úkol), 22, 23 — souhrn pro kolegyni je v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx). Shrnutí rozhodnutí je v [README.md](README.md#upřesnění-zadání).
+Stav (7. 12. 2026): zodpovězeno vše kromě otázky 21 — čeká se na vyplněnou tabulku [podklady/katalog-instituci-sablon-osudu.xlsx](podklady/katalog-instituci-sablon-osudu.xlsx) od kolegyně. Shrnutí rozhodnutí je v [README.md](README.md#upřesnění-zadání).
 
 ## A. Role a oprávnění (blokuje bezpečnostní opravy)
 
@@ -26,13 +26,13 @@ Stav (13. 11. 2026): všechny otázky prošel zadavatel. Otevřené zůstávají
 6. Jsou částky celé koruny, nebo i haléře?
    **Odpověď:** Stačí **celé koruny**. *(13. 11. 2026)*
 7. Může jít běžný účet do mínusu (kontokorent)? Co se stane, když na trvalý příkaz / osud / splátku nejsou peníze — platba se zamítne, odloží, nebo vznikne dluh/pokuta?
-   **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část). Požadavek: ideálně odpovídat skutečnosti.
+   **Odpověď:** **Záporný zůstatek nepovolit.** Jednorázová platba bez peněz se zamítne bez poplatku. Povinné platby (nájem, splátka, trvalé příkazy) při nedostatku vytvoří **evidovaný nedoplatek** („nezaplaceno“), který se zkusí uhradit po příští výplatě (do výše dostupného zůstatku). Za první neúspěšnou platbu upozornění, při opakování nastavitelná sankce 100 Kč. Osud vytvoří závazek, nikdy záporný zůstatek. Student řeší převodem ze spoření, omezením výdajů nebo půjčkou. Vše vidět v historii a v přehledu dluhů. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 8. Kolik účtů má student: přesně jeden běžný a jeden spořicí, nebo si může založit další? Zakládají se automaticky s vytvořením uživatele? Jaký je počáteční zůstatek?
-   **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+   **Odpověď:** Každý student automaticky **jeden běžný a jeden spořicí účet**, další účty v základní verzi ne. Počáteční zůstatek **10 000 Kč** na běžném, **0 Kč** na spořicím; první mzda na konci prvního fiktivního měsíce. Obě hodnoty nastavitelné vyučujícím. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 9. Je v aplikaci jen jedna banka (kód 0100), nebo víc bank? Co s platbou na číslo účtu, které v aplikaci neexistuje — zamítnout, nebo „odeslat ven“ (peníze zmizí)?
-   **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+   **Odpověď:** **Jedna banka (0100).** Porovnávání bank později; teď lze nabídnout dvě varianty půjčky či spoření v jedné bance. Platbu na neexistující účet **zamítnout před odepsáním peněz** s hláškou „Účet příjemce neexistuje“. Platby mimo školní simulaci nepovolovat. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 10. Musí čísla účtů splňovat kontrolní součet dle ČNB (modulo 11), aby studenti poznali reálný formát?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** **Reálný český formát** (volitelné předčíslí, číslo, /0100) s **platným kontrolním součtem ČNB** (modulo 11). Aplikace čísla generuje sama. Při platbě ověřit formát, kontrolní součet i existenci účtu. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 11. Čekající platby se splatností do budoucna — má je klient zadávat sám (plánovaná platba), nebo jde jen o trvalé příkazy instituce?
     **Odpověď:** Umožnit (klient si může zadat platbu se splatností do budoucna), ale nízká priorita — v praxi platby do budoucna většinou zadají instituce trvalým příkazem. *(13. 11. 2026)*
 12. Vrácení platby: kdo ho smí provést (operátor, admin, příjemce?) a vrací se celá částka oběma stranám?
@@ -41,33 +41,33 @@ Stav (13. 11. 2026): všechny otázky prošel zadavatel. Otevřené zůstávají
 ## C. Spořicí účet a úroky
 
 13. Pásma úroků: konkrétní hranice a sazby (seed teď má 0–19 999 Kč 2,5 %, 20 000–99 999 Kč 1,8 %, nad 100 000 Kč 1,2 %). Platí sazba pro celý zůstatek, nebo po částech (jako reálné „pásmové úročení“)?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** Tři modelová pásma, úročení **po částech**: prvních 20 000 Kč 2,5 % p. a., dalších 80 000 Kč 1,8 % p. a., nad 100 000 Kč 1,2 % p. a. Příklad 50 000 Kč: 20 000 × 2,5 % + 30 000 × 1,8 % = 1 040 Kč ročně hrubého. Pásma i sazby nastavitelné; uvádět, že jde o zjednodušenou herní nabídku. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 14. Jak často se úrok připisuje (měsíčně ve fiktivním čase?) a kam — vždy na spořicí, nebo si student volí běžný účet?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** **Na konci každého fiktivního měsíce přímo na spořicí účet.** Měsíční úrok = roční úrok podle pásem / 12, zaokrouhlit na celé Kč jednotně. Základ: zůstatek ke konci měsíce, vhodnější průměrný denní zůstatek, pokud to aplikace zvládne. Cílový účet úroku student nemění (peníze ale může kdykoli převést). V historii položka „Úrok ze spoření“. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 15. Může vyučující sazby měnit během hry? Má být víc typů spořicích účtů?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** **Ano**, vyučující může změnit sazby pro **následující** fiktivní měsíc se zprávou „Změna úrokových sazeb“; bez zpětného přepočtu. Základní verze: jen jeden spořicí účet bez výpovědní lhůty; termínovaný vklad a účty s omezeným výběrem jako rozšíření. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 16. Zdaňuje se úrok (15 % srážková daň)? Pro výuku FG by to dávalo smysl.
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** **Ano, modelová 15% srážková daň.** Při připsání zobrazit hrubý úrok, daň a čistý úrok; připsat jen čistý (např. 100 / 15 / 85 Kč). Jednotné zaokrouhlení, uvést, že jde o zjednodušený výpočet. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 
 ## D. Fiktivní čas, mzda, trvalé příkazy
 
 17. Kdy se čas zastaví? (Mimo vyučovací hodiny, o víkendu, o prázdninách.) Kdo ho spouští a pauzuje?
     **Odpověď:** Hra neběží dlouhodobě: studenti přijedou na školu, dostanou přihlašovací údaje a **několik hodin** hrají, pak se hra vyhodnotí. Pozastavení času jen **ručně** (tlačítko pauza/pokračovat), nic automatického ani podle rozvrhu. *(13. 11. 2026)*
 18. Mzda: stejná pro všechny, nebo podle „povolání“ studenta? Kdo je odesílatel (fiktivní zaměstnavatel)? Chodí měsíčně ve fiktivním čase, nebo „každých X minut“?
-    **Odpověď:** Odesílatel a výše mzdy: nevím — zjistí zadavatel / kolegyně. Interval: **měsíčně ve fiktivním čase** (ne v reálných minutách) — pak mzda sama reaguje na pauzu i změnu rychlosti. *(13. 11. 2026)*
+    **Odpověď:** **Čistá mzda podle přiděleného povolání** (modelově: prodavač 24 000 Kč, kuchař 27 000 Kč, automechanik 30 000 Kč; vyučující může změnit). Odesílatel je fiktivní zaměstnavatel s interním účtem (např. „Modelová firma — výplata“). Posílat jen čistou mzdu; hrubou mzdu a odvody lze volitelně ukázat v informační kartě. Mzda chodí **jednou za fiktivní měsíc**. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 19. „Checkbox na přepočet aktuálně zadaných příkazů“ v nastavení organizace — co přesně se má přepočítat? (Posunout termíny po změně data/rychlosti?)
     **Odpověď:** Ano, jde o posun termínů. Závěr: při **změně rychlosti** přepočet netřeba, pokud jsou termíny uložené ve fiktivním čase (příkaz jen dojde dřív/později). Smysl by měl jen při **změně data** → rozhodnout spolu s otázkou 20. Checkbox zatím neimplementovat. *(13. 11. 2026)*
 20. Pokud se čas posune skokem (např. o 3 měsíce), mají se zpětně provést všechny zmeškané platby a výplaty, nebo jen jedna?
-    **Odpověď:** nevím — zadavatel se zeptá. Předpoklad: skákat v čase se nebude. *(13. 11. 2026)*
+    **Odpověď:** Ve standardní hře skoky **nepovolovat** (jen spustit / pozastavit / pokračovat). Pokud admin skok přesto udělá: zpracovat **každý přeskočený měsíc postupně a chronologicky** (mzda → splatné příkazy a splátky → úroky → nedoplatky), každou transakci právě jednou; předem varování a souhrn počtu transakcí. Náhodné osudy při skoku nespouštět. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 
 ## E. Šablony, instituce, osud
 
 21. Jaké instituce budou na startu (banka, pojišťovna, energetika, nájem, obchod, …)? Připravíte seznam šablon s částkami, nebo je vymýšlí studenti OA?
     **Odpověď:** Připraví kolegyně (ekonomická část) do tabulky [podklady/katalog-instituci-sablon-osudu.xlsx](podklady/katalog-instituci-sablon-osudu.xlsx), zadání je v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx). Vstupní formát pro import (JSON) připraví vývoj podle jejích podkladů. *(13. 11. 2026)*
 22. Půjčka: jen jednorázový příjem + pevná splátka, nebo i úrok, RPSN a předčasné splacení? Investice a Bitcoin — je to v rozsahu letošního roku?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** **Půjčka:** operátor sjedná částku, počet a pevnou měsíční splátku; klient dostane peníze ihned, aplikace vede **splátkový kalendář**. Zobrazit celkem zaplaceno a přeplacení (úrok/RPSN jen informativně, je-li správně spočten). Příklad: 24 000 Kč, 12 × 2 200 Kč = 26 400 Kč, přeplacení 2 400 Kč. Žádné skryté poplatky; nesplacená splátka = nedoplatek (ot. 7); předčasné splacení bez sankce. **Investice:** volitelný doplněk, ne povinná součást. Pokud ano: jednoduchý fond a rizikovější akcie/kryptoměna s **předem připraveným scénářem** vývoje hodnoty (ne čistá náhoda). *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 23. Osud: jak často a komu se má spouštět (náhodně všem, náhodně jednotlivcům, ručně vyučujícím)? Může osud stáhnout víc, než má student na účtu?
-    **Odpověď:** nevím — zjistí zadavatel / kolegyně (ekonomická část).
+    **Odpověď:** Spouští **aplikace i vyučující**. Automaticky **1–2 individuální události na studenta za hru**, spravedlivě (neopakovat stejnému studentovi); vyučující může ručně spustit společnou událost pro všechny (např. zdražení energií) a čekající událost pozastavit/zrušit. Příklady: oprava pračky −3 000 až −7 000 Kč, doplatek energií −1 500 až −4 000 Kč, brigáda +2 000 až +5 000 Kč, výhra +1 000 až +3 000 Kč. Vždy krátký příběh, částka a dopad. Chybí-li peníze, vznikne závazek, ne záporný zůstatek. Některé osudy lze krýt pojištěním. *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 
 ## F. Uživatelé a data
 

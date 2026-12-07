@@ -4,6 +4,8 @@ Aplikace učí finanční gramotnost na simulaci banky. Student vidí běžný a
 
 Před změnou chování čtěte [docs/README.md](docs/README.md) a soubory ve `docs/original/`. To jsou zadání, ne vygenerované poznámky.
 
+Rozhodnutí zadavatele a **ekonomická pravidla hry** (role, nedoplatky, úroky po pásmech s daní 15 %, mzda podle povolání, půjčky, osudy) jsou v [docs/README.md → Upřesnění zadání](docs/README.md#upřesnění-zadání). Mají přednost před `docs/original/` a částky v nich jsou modelové a nastavitelné.
+
 Co zbývá udělat, je v [docs/TODO.md](docs/TODO.md) (body s ID, bezpečnost `SEC-*` má přednost). Hotový bod odškrtněte ve stejném PR. Nejasnosti v zadání patří do [docs/OTAZKY.md](docs/OTAZKY.md), ne do domněnek v kódu.
 
 ## Služby

@@ -61,6 +61,51 @@ Jeden uživatel má jednu z rolí `OPERATOR`/`CLIENT`. Kdo potřebuje obojí, do
 
 **Mzda a termíny** (otázky 18–19): mzda chodí **měsíčně ve fiktivním čase**. Všechny termíny (trvalé příkazy, mzda, úroky) se ukládají ve fiktivním čase, takže změna rychlosti nevyžaduje přepočet. Checkbox „přepočet příkazů“ se zatím nedělá.
 
+### Ekonomická pravidla hry
+
+Odpovědi kolegyně z ekonomické části (7. 12. 2026), plné znění je v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx). Všechny částky a sazby jsou **modelové a nastavitelné** vyučujícím (`ORG_ADMIN`). Kde se odpověď kolegyně liší od dřívějšího textu výše, platí tato sekce.
+
+**Účty a čísla účtů**
+- Každý student dostane automaticky **jeden běžný a jeden spořicí účet**. Další účty se nezakládají.
+- Počáteční zůstatek: běžný **10 000 Kč**, spořicí **0 Kč**.
+- Jedna banka, kód **0100**. Čísla účtů mají reálný český formát (volitelné předčíslí, číslo, `/0100`) a **platný kontrolní součet ČNB (modulo 11)**. Generuje je aplikace.
+- Při platbě se ověří formát, kontrolní součet a **existence účtu**. Platba na neexistující účet nebo mimo školu se **zamítne před odepsáním peněz** s hláškou „Účet příjemce neexistuje“.
+
+**Nedostatek peněz, nedoplatky**
+- Zůstatek **nikdy nejde do mínusu**.
+- Jednorázovou platbu studenta bez krytí zamítnout, bez poplatku.
+- Povinná platba (trvalý příkaz, nájem, splátka) bez krytí vytvoří **evidovaný nedoplatek** („nezaplaceno“). Po příští výplatě se ho aplikace pokusí uhradit, nejvýš do dostupného zůstatku. Při prvním selhání upozornění, při opakování nastavitelná sankce (**100 Kč**).
+- Osud bez krytí vytvoří závazek (nedoplatek), ne záporný zůstatek.
+- Student vidí nedoplatky v historii a v **přehledu dluhů** a řeší je převodem ze spoření, omezením výdajů nebo půjčkou.
+
+**Spořicí účet**
+- Úročí se **po pásmech (po částech)**: prvních 20 000 Kč **2,5 %**, dalších 80 000 Kč **1,8 %**, nad 100 000 Kč **1,2 %** p. a. Příklad: 50 000 Kč → 20 000 × 2,5 % + 30 000 × 1,8 % = 1 040 Kč ročně hrubého.
+- Úrok se připisuje **na konci každého fiktivního měsíce přímo na spořicí účet**: roční úrok / 12, zaokrouhlený na celé Kč jednotným pravidlem. Základem je zůstatek ke konci měsíce, lépe průměrný denní zůstatek.
+- **Srážková daň 15 %**: v historii je vidět hrubý úrok, daň a čistý úrok. Připisuje se čistý (100 − 15 = 85 Kč). Položka v historii se jmenuje „Úrok ze spoření“.
+- Vyučující smí změnit sazby **od následujícího fiktivního měsíce** se zprávou „Změna úrokových sazeb“. Bez zpětného přepočtu.
+- Jen jeden typ spořicího účtu (bez výpovědní lhůty). Termínovaný vklad je pozdější rozšíření.
+
+**Mzda**
+- **Čistá mzda podle povolání** přiděleného na začátku (modelově prodavač 24 000 Kč, kuchař 27 000 Kč, automechanik 30 000 Kč).
+- Chodí jednou za fiktivní měsíc. Odesílatel je fiktivní zaměstnavatel s interním účtem (např. „Modelová firma — výplata“).
+- Hrubou mzdu a odvody lze volitelně ukázat v informační kartě, bez mzdové kalkulačky.
+
+**Čas**
+- Ve standardní hře se v čase **neskáče**, jen spustit, pozastavit a pokračovat.
+- Pokud admin skok přesto udělá, zpracuje se **každý přeskočený měsíc postupně**: mzda → splatné příkazy a splátky → úroky → nedoplatky. Každá transakce právě jednou, předem varování se souhrnem. Náhodné osudy se při skoku nespouští.
+
+**Půjčka a investice**
+- Půjčku sjedná operátor: částka, počet splátek, pevná měsíční splátka. Peníze přijdou ihned a aplikace vede **splátkový kalendář**.
+- Zobrazuje se celkem zaplaceno a přeplacení, úrok a RPSN jen informativně. Příklad: 24 000 Kč, 12 × 2 200 Kč = 26 400 Kč, přeplacení 2 400 Kč.
+- Žádné skryté poplatky, předčasné splacení bez sankce. Nesplacená splátka je nedoplatek.
+- **Investice** jsou volitelný doplněk: jednoduchý fond a rizikovější akcie či kryptoměna s **předem připraveným scénářem** vývoje ceny, ne čistá náhoda.
+
+**Osud**
+- Spouští ho aplikace (automaticky **1–2 individuální události na studenta za hru**, spravedlivě rozložené) i vyučující (společná událost pro všechny, např. zdražení energií). Vyučující může čekající událost pozastavit nebo zrušit.
+- Vždy se zobrazí krátký příběh, částka a dopad.
+- Příklady: oprava pračky −3 000 až −7 000 Kč, doplatek energií −1 500 až −4 000 Kč, brigáda +2 000 až +5 000 Kč, výhra +1 000 až +3 000 Kč.
+- Některé osudy lze krýt pojištěním.
+
 ## Hranice kódu
 
 - Uživatel, organizace, instituce a vydání JWT: `services/auth`
