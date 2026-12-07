@@ -6,7 +6,7 @@ a do `docs/README.md`, aby z nich vycházeli studenti i AI asistenti.
 
 Otázky jsou seřazené podle toho, jak moc blokují další vývoj.
 
-Stav (7. 12. 2026): zodpovězeno vše kromě otázky 21 — čeká se na vyplněnou tabulku [podklady/katalog-instituci-sablon-osudu.xlsx](podklady/katalog-instituci-sablon-osudu.xlsx) od kolegyně. Shrnutí rozhodnutí je v [README.md](README.md#upřesnění-zadání).
+Stav (7. 12. 2026): **zodpovězeny všechny otázky.** Shrnutí rozhodnutí je v [README.md](README.md#upřesnění-zadání).
 
 ## A. Role a oprávnění (blokuje bezpečnostní opravy)
 
@@ -63,7 +63,7 @@ Stav (7. 12. 2026): zodpovězeno vše kromě otázky 21 — čeká se na vyplně
 ## E. Šablony, instituce, osud
 
 21. Jaké instituce budou na startu (banka, pojišťovna, energetika, nájem, obchod, …)? Připravíte seznam šablon s částkami, nebo je vymýšlí studenti OA?
-    **Odpověď:** Připraví kolegyně (ekonomická část) do tabulky [podklady/katalog-instituci-sablon-osudu.xlsx](podklady/katalog-instituci-sablon-osudu.xlsx), zadání je v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx). Vstupní formát pro import (JSON) připraví vývoj podle jejích podkladů. *(13. 11. 2026)*
+    **Odpověď:** Katalog se **nebude připravovat v tabulce**. Instituce, šablony plateb a osudy zadá vyučující (nebo operátor) **ručně v administraci**, s možností **duplikovat** existující záznam a upravit ho. Výchozí sadu ukázkových záznamů dodá seed. *(zadavatel, 7. 12. 2026)*
 22. Půjčka: jen jednorázový příjem + pevná splátka, nebo i úrok, RPSN a předčasné splacení? Investice a Bitcoin — je to v rozsahu letošního roku?
     **Odpověď:** **Půjčka:** operátor sjedná částku, počet a pevnou měsíční splátku; klient dostane peníze ihned, aplikace vede **splátkový kalendář**. Zobrazit celkem zaplaceno a přeplacení (úrok/RPSN jen informativně, je-li správně spočten). Příklad: 24 000 Kč, 12 × 2 200 Kč = 26 400 Kč, přeplacení 2 400 Kč. Žádné skryté poplatky; nesplacená splátka = nedoplatek (ot. 7); předčasné splacení bez sankce. **Investice:** volitelný doplněk, ne povinná součást. Pokud ano: jednoduchý fond a rizikovější akcie/kryptoměna s **předem připraveným scénářem** vývoje hodnoty (ne čistá náhoda). *(kolegyně, ekonomická část, 7. 12. 2026 — plné znění v [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx))*
 23. Osud: jak často a komu se má spouštět (náhodně všem, náhodně jednotlivcům, ručně vyučujícím)? Může osud stáhnout víc, než má student na účtu?

@@ -5,7 +5,7 @@
 - [TODO.md](TODO.md) — co je hotové, co zbývá, bezpečnostní nálezy (P0 opravit jako první).
 - [OTAZKY.md](OTAZKY.md) — otevřené otázky na zadavatele. Odpovědi se pak přenesou sem a do TODO.
 - [LOKALNI-PROSTREDI.md](LOKALNI-PROSTREDI.md) — jak aplikaci spustit na vlastním PC.
-- [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx) — otevřené ekonomické otázky pro kolegyni (Word, odpovídá se přímo do něj) a k tomu tabulka [podklady/katalog-instituci-sablon-osudu.xlsx](podklady/katalog-instituci-sablon-osudu.xlsx) k vyplnění.
+- [podklady/podklady-pro-kolegyni.docx](podklady/podklady-pro-kolegyni.docx) — odpovědi kolegyně z ekonomické části (plné znění; shrnutí je níže v *Ekonomická pravidla hry*).
 - [HOSTING.md](HOSTING.md) — požadavky na server a varianty hostingu v ČR i zdarma na test.
 
 Složka `original/` obsahuje zadání tak, jak vzniklo. Ber ji jako zdroj požadavků. Tento soubor je jen rejstřík, aby šlo zadání najít bez otevírání Wordu.
@@ -105,6 +105,8 @@ Odpovědi kolegyně z ekonomické části (7. 12. 2026), plné znění je v [pod
 - Vždy se zobrazí krátký příběh, částka a dopad.
 - Příklady: oprava pračky −3 000 až −7 000 Kč, doplatek energií −1 500 až −4 000 Kč, brigáda +2 000 až +5 000 Kč, výhra +1 000 až +3 000 Kč.
 - Některé osudy lze krýt pojištěním.
+
+**Katalog institucí, šablon a osudů** (otázka 21): nepřipravuje se v tabulce. Zadává se **ručně v administraci** s možností **duplikovat** záznam. Seed dodá ukázkovou sadu (banka, pojišťovna, energie, bydlení, zaměstnavatelé a osudy z příkladů výše).
 
 ## Hranice kódu
 
