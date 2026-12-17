@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { and, eq, desc } from "drizzle-orm";
+import { and, eq, desc, gte, lte } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { transactions } from "../db/schemas/index.js";
 import { Accounts } from "./accounts.js";
@@ -62,7 +62,8 @@ export async function createExternal(data) {
     throw err;
   }
 
-  const status = data.executeImmediately === false ? "PENDING" : "COMPLETED";
+  const status =
+    data.executeImmediately === false || data.scheduleAt ? "PENDING" : "COMPLETED";
   const postedAt = status === "COMPLETED" ? new Date() : null;
 
   const item = await create({
@@ -178,6 +179,12 @@ export async function list(filters = {}) {
   const conditions = [];
   if (filters.accountId) conditions.push(eq(transactions.accountId, filters.accountId));
   if (filters.status) conditions.push(eq(transactions.status, filters.status));
+  if (filters.dateFrom) {
+    conditions.push(gte(transactions.createdAt, new Date(filters.dateFrom)));
+  }
+  if (filters.dateTo) {
+    conditions.push(lte(transactions.createdAt, new Date(`${filters.dateTo}T23:59:59.999Z`)));
+  }
 
   const items = await db
     .select()
@@ -246,9 +253,11 @@ export async function refund(transactionId, note) {
 export function createStatementObject(data) {
   return {
     accountId: data.accountId,
+    dateFrom: data.dateFrom,
+    dateTo: data.dateTo,
     format: data.format || "PDF",
-    from: data.from,
-    to: data.to,
+    from: data.dateFrom,
+    to: data.dateTo,
     url: null,
     message: "Výpis bude generován z tabulky transactions (export zatím není implementovaný)",
     createdAt: new Date().toISOString(),

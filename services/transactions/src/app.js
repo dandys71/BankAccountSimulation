@@ -16,6 +16,7 @@ import { router as standingOrdersRouter } from "./routes/standingOrder.js";
 import { router as savingAccountsRoutes } from "./routes/savingAccounts.js";
 import { router as templatesRouter } from "./routes/templates.js";
 import { router as fatesRouter } from "./routes/fates.js";
+import { router as eventsRouter } from "./routes/eventsRoutes.js";
 import { router as timeRouter } from "./routes/time.js";
 import { router as payrollRouter } from "./routes/payroll.js";
 
@@ -44,6 +45,7 @@ app.use("/v1/savingsAccounts", savingAccountsRoutes);
 app.use("/v1/standingOrders", standingOrdersRouter);
 app.use("/v1/templates", templatesRouter);
 app.use("/v1/fates", fatesRouter);
+app.use("/v1/events", eventsRouter);
 app.use("/v1/time", timeRouter);
 app.use("/v1/payroll", payrollRouter);
 
